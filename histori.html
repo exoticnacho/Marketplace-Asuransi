@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histori Pembelian - Asuransi Marketplace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --accent-color: #28a745;
+            --background-light: #f8f9fa;
+            --text-dark: #343a40;
+            --card-background: #ffffff;
+            --border-color: #ced4da;
+            --shadow-light: rgba(0, 0, 0, 0.05);
+            --shadow-medium: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.6;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        
+        .history-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            flex: 1;
+        }
+        
+        header.main-header {
+            background-color: var(--card-background);
+            padding: 20px 40px;
+            box-shadow: 0 2px 10px var(--shadow-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+        
+        header.main-header .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        header.main-header nav a {
+            text-decoration: none;
+            color: white;
+            background-color: var(--primary-color);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        header.main-header nav a:hover {
+            background-color: #0056b3;
+        }
+        
+        main {
+            padding: 40px 20px;
+            width: 100%;
+            max-width: 1200px;
+            text-align: center;
+        }
+
+        .history-card {
+            background-color: var(--card-background);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px var(--shadow-light);
+        }
+
+        .history-card h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+        }
+        
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .history-table th, .history-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .history-table th {
+            background-color: #e9ecef;
+            font-weight: 600;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .status-badge.paid {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .empty-history {
+            text-align: center;
+            color: var(--secondary-color);
+            margin-top: 50px;
+        }
+        
+        footer {
+            background-color: var(--text-dark);
+            color: #f8f9fa;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div id="history-page" class="page history-page active">
+        <header class="main-header">
+            <div class="logo">Asuransi Marketplace</div>
+            <nav><a href="535240111.html">Kembali ke Home</a></nav>
+        </header>
+
+        <main>
+            <div class="history-card">
+                <h2>Histori Pembelian Anda</h2>
+                <div id="history-content">
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2025 Asuransi Marketplace. All rights reserved.</p>
+        </footer>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            if (!user) {
+                alert('Silakan login terlebih dahulu untuk melihat histori pembelian.');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const historyContent = document.getElementById('history-content');
+            const history = JSON.parse(localStorage.getItem('purchaseHistory')) || [];
+            
+            if (history.length > 0) {
+                let tableHTML = `
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Produk</th>
+                                <th>Jenis</th>
+                                <th>Tanggal Pembelian</th>
+                                <th>Harga Premi</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                history.forEach(item => {
+                    tableHTML += `
+                        <tr>
+                            <td>${item.productName}</td>
+                            <td>${item.productType}</td>
+                            <td>${item.purchaseDate}</td>
+                            <td>Rp${item.price.toLocaleString('id-ID')}</td>
+                            <td><span class="status-badge paid">Lunas</span></td>
+                        </tr>
+                    `;
+                });
+
+                tableHTML += `
+                        </tbody>
+                    </table>
+                `;
+                
+                historyContent.innerHTML = tableHTML;
+            } else {
+                historyContent.innerHTML = '<div class="empty-history"><p>Anda belum memiliki riwayat pembelian.</p></div>';
+            }
+        });
+    </script>
+</body>
+</html>

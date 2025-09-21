@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beli Asuransi Mobil</title>
+    <link rel="stylesheet" href="535240111.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Pembelian Asuransi Mobil</h1>
+            <nav>
+                <a href="535240111.html" class="buy-button">Kembali ke Home</a>
+            </nav>
+        </header>
+
+        <main>
+            <h2>Isi Data Kendaraan Anda</h2>
+            <form id="carForm">
+                <div class="form-group">
+                    <label for="carBrand">Merek Mobil:</label>
+                    <input type="text" id="carBrand" required>
+                </div>
+                <div class="form-group">
+                    <label for="carModel">Model Mobil:</label>
+                    <input type="text" id="carModel" required>
+                </div>
+                <div class="form-group">
+                    <label for="carYear">Tahun Pembuatan:</label>
+                    <input type="number" id="carYear" min="1900" max="2025" required>
+                </div>
+                <div class="form-group">
+                    <label for="carValue">Nilai Jual Kendaraan (Rp):</label>
+                    <input type="number" id="carValue" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Jenis Perlindungan:</label>
+                    <input type="radio" name="coverage" value="comprehensive" required> Komprehensif
+                    <input type="radio" name="coverage" value="allrisk"> All Risk
+                </div>
+
+                <button type="button" id="calculatePremium">Hitung Premi</button>
+                
+                <h3 id="premiumResult" style="display: none;">Total Premi: <span id="premiumAmount"></span></h3>
+                
+                <button type="submit" id="checkoutButton" style="display: none;">Checkout</button>
+            </form>
+        </main>
+    </div>
+
+    <div id="messageBox" class="message-box">
+        <p id="messageContent" class="message-content"></p>
+        <button id="closeMessage" class="message-button">OK</button>
+    </div>
+
+    <script src="beli-mobil.js"></script>
+</body>
+</html>

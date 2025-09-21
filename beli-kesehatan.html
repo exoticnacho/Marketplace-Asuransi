@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beli Asuransi Kesehatan</title>
+    <link rel="stylesheet" href="535240111.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Pembelian Asuransi Kesehatan</h1>
+            <nav>
+                <a href="535240111.html" class="buy-button">Kembali ke Home</a>
+            </nav>
+        </header>
+
+        <main>
+            <h2>Isi Data Anda</h2>
+            <form id="healthForm">
+                <div class="form-group">
+                    <label for="fullName">Nama Lengkap (Sesuai KTP):</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="dob">Tanggal Lahir:</label>
+                    <input type="date" id="dob" required>
+                </div>
+                <div class="form-group">
+                    <label for="occupation">Pekerjaan:</label>
+                    <input type="text" id="occupation" required>
+                </div>
+                <h3>Riwayat Kesehatan</h3>
+                <div class="form-group">
+                    <label>Apakah Anda seorang perokok?</label>
+                    <input type="radio" name="smoker" value="yes" required> Ya
+                    <input type="radio" name="smoker" value="no"> Tidak
+                </div>
+                <div class="form-group">
+                    <label>Apakah Anda memiliki riwayat Hipertensi?</label>
+                    <input type="radio" name="hypertension" value="yes" required> Ya
+                    <input type="radio" name="hypertension" value="no"> Tidak
+                </div>
+                <div class="form-group">
+                    <label>Apakah Anda memiliki riwayat Diabetes?</label>
+                    <input type="radio" name="diabetes" value="yes" required> Ya
+                    <input type="radio" name="diabetes" value="no"> Tidak
+                </div>
+
+                <button type="button" id="calculatePremium">Hitung Premi</button>
+                
+                <h3 id="premiumResult" style="display: none;">Total Premi: <span id="premiumAmount"></span></h3>
+                
+                <button type="submit" id="checkoutButton" style="display: none;">Checkout</button>
+            </form>
+        </main>
+    </div>
+
+    <div id="messageBox" class="message-box">
+        <p id="messageContent" class="message-content"></p>
+        <button id="closeMessage" class="message-button">OK</button>
+    </div>
+    
+    <script src="beli-kesehatan.js"></script>
+</body>
+</html>

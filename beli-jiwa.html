@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beli Asuransi Jiwa</title>
+    <link rel="stylesheet" href="535240111.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <div id="buy-life-page" class="page active">
+            <header class="main-header">
+                <h1>Pembelian Asuransi Jiwa</h1>
+                <nav>
+                    <a href="535240111.html" class="buy-button">Kembali ke Home</a>
+                </nav>
+            </header>
+            <main class="product-section">
+                <h2>Isi Data Anda</h2>
+                <form id="lifeForm">
+                    <div class="form-group">
+                        <label for="age">Usia:</label>
+                        <input type="number" id="age" min="17" max="65" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="coverage">Uang Pertanggungan (Rp):</label>
+                        <input type="number" id="coverage" min="10000000" required>
+                    </div>
+                    <button type="button" id="calculatePremium">Hitung Premi</button>
+                    
+                    <h3 id="premiumResult" style="display: none;">Total Premi: <span id="premiumAmount"></span></h3>
+                    
+                    <button type="submit" id="checkoutButton" style="display: none;">Checkout</button>
+                </form>
+            </main>
+            <footer>
+                <p>&copy; 2025 Asuransi Marketplace. All rights reserved.</p>
+            </footer>
+        </div>
+    </div>
+    
+    <div id="messageBox" class="message-box">
+        <p id="messageContent" class="message-content"></p>
+        <button id="closeMessage" class="message-button">OK</button>
+    </div>
+
+    <script src="beli-jiwa.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Asuransi Marketplace</title>
+    <link rel="stylesheet" href="535240111.css" />
+</head>
+<body>
+    <div class="auth-container">
+        <div id="login-page" class="page active">
+            <h2>Login</h2>
+            <form id="loginForm">
+                <input type="email" id="loginEmail" placeholder="Email" required />
+                <input type="password" id="loginPassword" placeholder="Kata Sandi" required />
+                <button type="submit">Login</button>
+                <p id="loginMessage" class="message"></p>
+            </form>
+            <p>Belum punya akun? <a href="#" id="show-signup">Daftar di sini</a></p>
+        </div>
+
+        <div id="signup-page" class="page">
+            <h2>Daftar Akun Baru</h2>
+            <form id="signupForm">
+                <input type="text" id="signupName" placeholder="Nama Lengkap" required />
+                <input type="email" id="signupEmail" placeholder="Email" required />
+                <input type="tel" id="signupPhone" placeholder="Nomor Handphone" required />
+                <input type="password" id="signupPassword" placeholder="Kata Sandi" required />
+                <input type="password" id="signupConfirmPassword" placeholder="Konfirmasi Kata Sandi" required />
+                <button type="submit">Daftar</button>
+                <p id="signupMessage" class="message"></p>
+            </form>
+            <p>Sudah punya akun? <a href="#" id="show-login">Login di sini</a></p>
+        </div>
+    </div>
+
+    <div id="home-page" class="page">
+        <header class="main-header">
+            <h1 id="welcomeMessage">Selamat Datang!</h1>
+            <nav>
+                <a href="histori-pembelian.html" class="buy-button">Histori Pembelian</a>
+                <a href="#" id="logoutButton" class="sell-button" style="margin-top: 2px; display: inline-block;">Logout</a>
+            </nav>
+        </header>
+
+        <main class="product-section">
+            <h2>Pilih Produk Asuransi Anda</h2>
+            <input type="text" id="productSearch" class="search-input" placeholder="Cari produk asuransi...">
+            <div class="product-list">
+                <div class="product-item">
+                    <h3 class="product-title">Asuransi Kesehatan</h3>
+                    <p class="product-description">Lindungi kesehatan Anda dan keluarga dari risiko finansial tak terduga.</p>
+                    <a href="beli-kesehatan.html" class="buy-button">Lihat Detail</a>
+                </div>
+                <div class="product-item">
+                    <h3 class="product-title">Asuransi Mobil</h3>
+                    <p class="product-description">Dapatkan perlindungan komprehensif untuk kendaraan kesayangan Anda.</p>
+                    <a href="beli-mobil.html" class="buy-button">Lihat Detail</a>
+                </div>
+                <div class="product-item">
+                    <h3 class="product-title">Asuransi Jiwa</h3>
+                    <p class="product-description">Amankan masa depan finansial keluarga Anda dengan jaminan asuransi jiwa.</p>
+                    <a href="beli-jiwa.html" class="buy-button">Lihat Detail</a>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Asuransi Marketplace. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="535240111.js"></script>
+</body>
+</html>
